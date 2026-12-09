@@ -1,0 +1,136 @@
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.*;
+
+public class MainFrame extends JFrame {
+    final private Font mainFont = new Font("Arial", Font.BOLD, 18);
+    JTextField tfName, tfLastName, tfProfession, tfAge;
+    JLabel lbFinalMessage, lbTitle;
+
+    public MainFrame() {
+        // "Name" label setup
+        JLabel lbName = new JLabel("Name");
+        lbName.setFont(mainFont);
+
+        // "Name" text field setup
+        tfName = new JTextField(15);
+        tfName.setFont(mainFont);
+
+        // "Last Name" label setup
+        JLabel lbLastName = new JLabel("Last Name");
+        lbLastName.setFont(mainFont);
+
+        // "Last Name" text field setup
+        tfLastName = new JTextField(15);
+        tfLastName.setFont(mainFont);
+
+        // "Profession" label setup
+        JLabel lbProfession = new JLabel("Profession");
+        lbProfession.setFont(mainFont);
+
+        // "Profession" text field setup
+        tfProfession = new JTextField(15);
+        tfProfession.setFont(mainFont);
+
+        // "Age" label setup
+        JLabel lbAge = new JLabel("Age");
+        lbAge.setFont(mainFont);
+
+        // "Age" text field setup
+        tfAge = new JTextField(15);
+        tfAge.setFont(mainFont);
+
+        // Panels to group the input fields
+        JPanel namePanel = new JPanel();
+        namePanel.add(lbName);
+        namePanel.add(tfName);
+
+        JPanel lastNamePanel = new JPanel();
+        lastNamePanel.add(lbLastName);
+        lastNamePanel.add(tfLastName);
+
+        JPanel professionPanel = new JPanel();
+        professionPanel.add(lbProfession);
+        professionPanel.add(tfProfession);
+
+        JPanel agePanel = new JPanel();
+        agePanel.add(lbAge);
+        agePanel.add(tfAge);
+
+        // Form title
+        lbTitle = new JLabel("Enter Your Information", SwingConstants.CENTER);
+        lbTitle.setFont(mainFont);
+
+        // Form panel with grid layout
+        JPanel formPanel = new JPanel();
+        formPanel.setLayout(new GridLayout(5, 1, 5, 10));
+        formPanel.add(lbTitle);
+        formPanel.add(namePanel);
+        formPanel.add(lastNamePanel);
+        formPanel.add(professionPanel);
+        formPanel.add(agePanel);
+
+        // Final message
+        lbFinalMessage = new JLabel();
+        lbFinalMessage.setFont(mainFont);
+
+        // "OK" button
+        JButton btOK = new JButton("OK");
+        btOK.setFont(mainFont);
+        btOK.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String name = tfName.getText();
+                String lastName = tfLastName.getText();
+                String profession = tfProfession.getText();
+                String age = tfAge.getText();
+                int ageInt = Integer.valueOf(age);
+                lbFinalMessage.setText("<html>Registration Successful<br>Name: " + name + "<br>Last Name: " + lastName + "<br>Profession: " + profession + "<br>Age: " + ageInt + "</html>");
+            }
+        });
+
+        // "Clear" button
+        JButton btClear = new JButton("Clear");
+        btClear.setFont(mainFont);
+        btClear.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                tfName.setText("");
+                tfLastName.setText("");
+                tfProfession.setText("");
+                lbFinalMessage.setText("");
+            }
+        });
+
+        // Buttons panel
+        JPanel buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new GridLayout(1, 2, 5, 5));
+        buttonsPanel.add(btOK);
+        buttonsPanel.add(btClear);
+
+        // Main panel
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout());
+        mainPanel.setBackground(new Color(211, 211, 211));
+        mainPanel.add(formPanel, BorderLayout.NORTH);
+        mainPanel.add(lbFinalMessage, BorderLayout.CENTER);
+        mainPanel.add(buttonsPanel, BorderLayout.SOUTH);
+
+        add(mainPanel);
+
+        // Window configuration
+        setTitle("Registration");
+        setSize(500, 600);
+        setMinimumSize(new Dimension(300, 400));
+        setMaximumSize(new Dimension(700, 800));
+        setDefaultCloseOperation(MainFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+        setLocationRelativeTo(null);
+    }
+
+    public static void main(String[] args) {
+        new MainFrame(); // Displays the graphical interface
+    }
+}
